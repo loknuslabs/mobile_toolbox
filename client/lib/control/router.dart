@@ -1,0 +1,98 @@
+import 'package:client/view/pages/home/home_page.dart';
+import 'package:client/view/pages/in_development_page.dart';
+import 'package:flutter/material.dart';
+import 'package:adaptive_theme/adaptive_theme.dart';
+import 'package:yaru/yaru.dart' as yaru;
+import 'package:flutter_localizations/flutter_localizations.dart';
+// import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:vrouter/vrouter.dart';
+
+
+class CustRouter extends ConsumerWidget {
+
+  final AdaptiveThemeMode? savedThemeMode;
+
+  const CustRouter({Key? key, this.savedThemeMode}) : super(key: key);
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Before we build anything, get or create our user
+    //ref.watch(ScadaUserProvider.notifier);
+
+    return AdaptiveTheme(
+      light: yaru.yaruBlueLight,
+      dark: yaru.yaruBlueDark,
+      initial: savedThemeMode ?? AdaptiveThemeMode.dark,
+      builder: (theme, darkTheme) =>  VRouter(
+        debugShowCheckedModeBanner: false,
+        initialUrl: "/",
+        title: 'Toolbox',
+        theme: theme,
+        darkTheme: darkTheme,
+        localizationsDelegates: const [
+          // AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [
+          Locale('en', ''), // English, no country code
+          Locale('es', ''), // Spanish, no country code
+        ],
+        routes: [
+          VWidget(
+            path: "/",
+            name: "home",
+            widget: const HomePage(),
+          ),
+          VWidget(
+            path: "/qr_codes",
+            name: "qr_codes",
+            widget: const UnknownPage(),
+          ),
+          VWidget(
+            path: "/server_commands",
+            name: "server_commands",
+            widget: const UnknownPage(),
+          ),
+          VWidget(
+            path: "/vigenere",
+            name: "vigenere",
+            widget: const UnknownPage(),
+          ),
+          VWidget(
+              path: "/car_locator",
+              name: "car_locator",
+              widget: UnknownPage()
+          ),
+          VWidget(
+            path: "/daily_progress",
+            name: "daily_progress",
+            widget: const UnknownPage(),
+          ),
+          VWidget(
+            path: "/door_status",
+            name: "door_status",
+            widget: const UnknownPage(),
+          ),
+          VWidget(
+            path: "/settings",
+            name: "settings",
+            widget: const UnknownPage(),
+          ),
+          VWidget(
+            path: "/unknown",
+            name: "unknown",
+            widget: const UnknownPage(),
+          ),
+          VRouteRedirector(
+              path: '*',
+              redirectTo: '/unknown'
+          ),
+        ],
+      ),
+    );
+  }
+}
