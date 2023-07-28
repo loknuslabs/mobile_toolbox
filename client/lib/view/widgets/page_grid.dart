@@ -40,12 +40,6 @@ class PageSelectorGrid extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Text(pageName), // Display the page name
                 const SizedBox(height: 8),
-                ElevatedButton(
-                  onPressed: () {
-                    // Handle additional logic for the page if needed
-                  },
-                  child: const Text('Go to Page'),
-                ),
               ],
             ),
           ),
