@@ -10,8 +10,17 @@ import 'dart:async';
 
 var logger = Logger();
 
+class QRLink{
+  final String url;
+  final String linkName;
+
+  QRLink({required this.url, required this.linkName});
+}
+
 // QR Code URL List
-final urlList = StateProvider<List<String>>((ref) => []);
+final urlList = StateProvider<List<QRLink>>((ref) => [
+  QRLink(url: "https://google.com", linkName: "Test")
+]);
 
 
 // Vigenere

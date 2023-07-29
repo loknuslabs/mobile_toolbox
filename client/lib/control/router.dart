@@ -1,5 +1,6 @@
 import 'package:client/view/pages/home/home_page.dart';
 import 'package:client/view/pages/in_development_page.dart';
+import 'package:client/view/pages/qr_code/qr_code_page.dart';
 import 'package:client/view/pages/vigenere/vigenere_page.dart';
 import 'package:flutter/material.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
@@ -69,7 +70,7 @@ class CustRouter extends ConsumerWidget {
                 VWidget(
                   path: "/qr_codes",
                   name: "QR Codes",
-                  widget: const UnknownPage(),
+                  widget: const QRCodePage(),
                 ),
                 VWidget(
                   path: "/streaming_data",

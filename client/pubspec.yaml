@@ -44,6 +44,7 @@ dependencies:
   flutter_localization: ^0.1.13
   flutter_riverpod: ^2.3.6
   vrouter: ^1.2.1
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:

@@ -21,44 +21,48 @@ class HomePage extends ConsumerWidget {
 
     return Scaffold(
       appBar: const CustNavBar(title: 'Tool Box',),
-      body: Center(
-        child: GridView.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: pages.length >= 2 ? 2 : 1,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
+      body: Padding(
+        padding: const EdgeInsets.all(10.0),
+        child: Center(
+          child: GridView.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: pages.length >= 2 ? 2 : 1,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+            ),
+            itemCount: pages.length,
+            itemBuilder: (context, index) {
+              final page = pages[index];
+              return InkWell(
+                onTap: () {
+                  // Navigate to the selected page
+                  VRouter.of(context).toNamed(page.pageName);
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.blueGrey),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  padding: const EdgeInsets.all(8),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        page.icon,
+                        size: 50.0,
+                      ), // Replace with the desired icon for the page
+                      const SizedBox(height: 8),
+                      Text(page.pageName), // Display the page name
+                      const SizedBox(height: 8),
+                    ],
+                  ),
+                ),
+              );
+            },
           ),
-          itemCount: pages.length,
-          itemBuilder: (context, index) {
-            final page = pages[index];
-            return InkWell(
-              onTap: () {
-                // Navigate to the selected page
-                VRouter.of(context).toNamed(page.pageName);
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.blueGrey),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                padding: const EdgeInsets.all(8),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      page.icon,
-                      size: 50.0,
-                    ), // Replace with the desired icon for the page
-                    const SizedBox(height: 8),
-                    Text(page.pageName), // Display the page name
-                    const SizedBox(height: 8),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
+        )
       )
+
     );
   }
 }
