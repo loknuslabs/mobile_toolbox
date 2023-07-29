@@ -9,3 +9,6 @@ import 'dart:async';
 
 
 var logger = Logger();
+
+// QR Code URL List
+final urlList = StateProvider<List<String>>((ref) => []);

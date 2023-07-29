@@ -44,42 +44,42 @@ class CustRouter extends ConsumerWidget {
         routes: [
           VWidget(
             path: "/",
-            name: "home",
+            name: "Home",
             widget: const HomePage(),
           ),
           VWidget(
             path: "/qr_codes",
-            name: "qr_codes",
+            name: "QR Codes",
             widget: const UnknownPage(),
           ),
           VWidget(
-            path: "/server_commands",
-            name: "server_commands",
+            path: "/server",
+            name: "Server Health",
             widget: const UnknownPage(),
           ),
           VWidget(
             path: "/vigenere",
-            name: "vigenere",
+            name: "Vigenere",
             widget: const UnknownPage(),
           ),
           VWidget(
               path: "/car_locator",
-              name: "car_locator",
-              widget: UnknownPage()
+              name: "Car Locator",
+              widget: const UnknownPage()
           ),
           VWidget(
             path: "/daily_progress",
-            name: "daily_progress",
+            name: "Daily Progress",
             widget: const UnknownPage(),
           ),
           VWidget(
             path: "/door_status",
-            name: "door_status",
+            name: "Door Status",
             widget: const UnknownPage(),
           ),
           VWidget(
             path: "/settings",
-            name: "settings",
+            name: "Settings",
             widget: const UnknownPage(),
           ),
           VWidget(

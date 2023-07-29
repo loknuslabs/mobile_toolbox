@@ -1,4 +1,5 @@
 import 'package:client/control/provider/providers.dart';
+import 'package:client/view/layouts/app_bar.dart';
 import 'package:client/view/widgets/page_grid.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,14 +10,12 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    const List<String> pageNames = ['qr_codes', 'server_commands', 'vigenere',
-    'car_locator', 'daily_progress', 'door_status', 'settings'];
+    const List<String> pageNames = ['QR Codes', 'Server Health', 'Vigenere',
+    'Car Locator', 'Daily Progress', 'Door Status', 'Settings'];
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Tool Box'),
-      ),
-      body: const Center(
+    return const Scaffold(
+      appBar: CustNavBar(),
+      body: Center(
         child: PageSelectorGrid(pageNames: pageNames),
       )
     );
