@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 
-class HomePage extends ConsumerWidget {
-  const HomePage({Key? key}) : super(key: key);
+class QRCodePage extends ConsumerWidget {
+  const QRCodePage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
 
     return const Scaffold(
-        appBar: CustNavBar(),
+        appBar: CustNavBar(title: 'QR Codes',),
         body: Center(
 
         )

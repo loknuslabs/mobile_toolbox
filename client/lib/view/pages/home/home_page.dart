@@ -20,7 +20,7 @@ class HomePage extends ConsumerWidget {
     ];
 
     return Scaffold(
-      appBar: const CustNavBar(),
+      appBar: const CustNavBar(title: 'Tool Box',),
       body: Center(
         child: GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

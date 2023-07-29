@@ -1,5 +1,6 @@
 import 'package:client/view/pages/home/home_page.dart';
 import 'package:client/view/pages/in_development_page.dart';
+import 'package:client/view/pages/vigenere/vigenere_page.dart';
 import 'package:flutter/material.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter/services.dart';
@@ -78,7 +79,7 @@ class CustRouter extends ConsumerWidget {
                 VWidget(
                     path: "/vigenere",
                     name: "Vigenere",
-                    widget: const UnknownPage(),
+                    widget: const VigenerePage(),
                 ),
                 VWidget(
                   path: "/server",

@@ -11,13 +11,15 @@ const background = Color(0xff264248);
 const text = Color(0xFFFEFEFE);
 
 class CustNavBar extends StatelessWidget implements PreferredSizeWidget {
-  const CustNavBar({Key? key}) : super(key: key);
+  final String title; // Add a parameter to hold the title
+
+  const CustNavBar({Key? key, required this.title}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
       backgroundColor: burgundy,
-      title: const Text('Tool Box'),
+      title: Text(title), // Use the provided title
       actions: <Widget>[
         IconButton(
           icon: const Icon(

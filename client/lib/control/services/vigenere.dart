@@ -1,3 +1,7 @@
+import 'package:client/control/provider/providers.dart';
+
+
+// final selectedMode = watch(vigenereMode);
 
 String encrypt(String message, String key) {
   String retString = ""; // init encrypted string
