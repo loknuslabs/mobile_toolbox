@@ -2,6 +2,7 @@ import 'package:client/view/pages/home/home_page.dart';
 import 'package:client/view/pages/in_development_page.dart';
 import 'package:flutter/material.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
+import 'package:flutter/services.dart';
 import 'package:yaru/yaru.dart' as yaru;
 import 'package:flutter_localizations/flutter_localizations.dart';
 // import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -42,51 +43,74 @@ class CustRouter extends ConsumerWidget {
           Locale('es', ''), // Spanish, no country code
         ],
         routes: [
-          VWidget(
-            path: "/",
-            name: "Home",
-            widget: const HomePage(),
-          ),
-          VWidget(
-            path: "/qr_codes",
-            name: "QR Codes",
-            widget: const UnknownPage(),
-          ),
-          VWidget(
-            path: "/server",
-            name: "Server Health",
-            widget: const UnknownPage(),
-          ),
-          VWidget(
-            path: "/vigenere",
-            name: "Vigenere",
-            widget: const UnknownPage(),
-          ),
-          VWidget(
-              path: "/car_locator",
-              name: "Car Locator",
-              widget: const UnknownPage()
-          ),
-          VWidget(
-            path: "/daily_progress",
-            name: "Daily Progress",
-            widget: const UnknownPage(),
-          ),
-          VWidget(
-            path: "/door_status",
-            name: "Door Status",
-            widget: const UnknownPage(),
-          ),
-          VWidget(
-            path: "/settings",
-            name: "Settings",
-            widget: const UnknownPage(),
-          ),
-          VWidget(
-            path: "/unknown",
-            name: "unknown",
-            widget: const UnknownPage(),
-          ),
+          VPopHandler(
+              onPop: (vRedirector) async {
+                if (vRedirector.historyCanBack()) {
+                  vRedirector.historyBack();
+                }else{
+                  vRedirector.to('/');
+                }
+              },
+              onSystemPop: (vRedirector) async {
+                if (vRedirector.historyCanBack()) {
+                  vRedirector.historyBack();
+                } else {
+                  // exit app if theres no history
+                  SystemNavigator.pop(); // fixme this only works for android
+                }
+              },
+              stackedRoutes: [
+                VWidget(
+                  path: "/",
+                  name: "Home",
+                  widget: const HomePage(),
+                ),
+                VWidget(
+                  path: "/qr_codes",
+                  name: "QR Codes",
+                  widget: const UnknownPage(),
+                ),
+                VWidget(
+                  path: "/streaming_data",
+                  name: "Streaming Data",
+                  widget: const UnknownPage(),
+                ),
+                VWidget(
+                    path: "/vigenere",
+                    name: "Vigenere",
+                    widget: const UnknownPage(),
+                ),
+                VWidget(
+                  path: "/server",
+                  name: "Server Health",
+                  widget: const UnknownPage(),
+                ),
+                VWidget(
+                    path: "/car_locator",
+                    name: "Car Locator",
+                    widget: const UnknownPage()
+                ),
+                VWidget(
+                  path: "/door_status",
+                  name: "Door Status",
+                  widget: const UnknownPage(),
+                ),
+                VWidget(
+                  path: "/daily_progress",
+                  name: "Daily Progress",
+                  widget: const UnknownPage(),
+                ),
+                VWidget(
+                  path: "/settings",
+                  name: "Settings",
+                  widget: const UnknownPage(),
+                ),
+                VWidget(
+                  path: "/unknown",
+                  name: "unknown",
+                  widget: const UnknownPage(),
+                )
+              ]),
           VRouteRedirector(
               path: '*',
               redirectTo: '/unknown'
