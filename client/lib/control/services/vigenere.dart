@@ -1,7 +1,3 @@
-import 'package:client/control/provider/providers.dart';
-
-
-// final selectedMode = watch(vigenereMode);
 
 String encrypt(String message, String key) {
   String retString = ""; // init encrypted string
@@ -25,7 +21,6 @@ String encrypt(String message, String key) {
     // increments the key index
     j++;
   }
-
   return retString;
 }
 

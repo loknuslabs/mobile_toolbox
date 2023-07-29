@@ -15,6 +15,6 @@ final urlList = StateProvider<List<String>>((ref) => []);
 
 
 // Vigenere
-final vigenereMode = StateProvider<String>((ref) => 'Encrypt');
-final vigenereKey = StateProvider<String>((ref) => '');
-final vigenereText = StateProvider<String>((ref) => '');
+final vigenereInMode = StateProvider<String>((ref) => 'Encrypt');
+final vigenereOutText = StateProvider<String>((ref) => '');
+final vigenereOutMode = StateProvider<String>((ref) => 'Encrypt');
