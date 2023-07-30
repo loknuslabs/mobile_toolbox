@@ -15,7 +15,7 @@ class UnknownPage extends ConsumerWidget {
         child: InkWell(
           onTap: () {
             // Navigate to the selected page
-            VRouter.of(context).toNamed('home');
+            VRouter.of(context).toNamed('Home');
           },
           child: Container(
             decoration: BoxDecoration(
