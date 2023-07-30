@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:vrouter/vrouter.dart';
-import 'package:vrouter/vrouter.dart';
 
 // app colors
 const burgundy = Color(0xffa5514f);
