@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:client/control/services/streaming_vailability.dart';
+import 'package:client/model/stream_response_model.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:logger/logger.dart';
 import 'package:riverpod/riverpod.dart';
@@ -19,7 +21,7 @@ class QRLink{
   QRLink({required this.url, required this.linkName});
 }
 
-// QR Code URL List
+// ------------------------- QR Code URL List -------------------------
 final urlList = StateProvider<List<String>>((ref) => [
   'http://google.com'
 ]);
@@ -56,7 +58,25 @@ final removeURLProvider = FutureProvider.family<bool, String>((ref, url) async {
 });
 
 
-// Vigenere
+// ------------------------- QR Code URL List -------------------------
 final vigenereInMode = StateProvider<String>((ref) => 'Encrypt');
 final vigenereOutText = StateProvider<String>((ref) => '');
 final vigenereOutMode = StateProvider<String>((ref) => 'Encrypt');
+
+
+// ------------------------- Movie/TV streaming -------------------------
+final appKey = StateProvider<String>((ref) => '');
+final queryCountry = StateProvider<String>((ref) => 'us');
+final queryResponse = StateProvider<List<StreamResponseModel>>((ref) => []);
+
+final streamingProvider = FutureProvider.family<List<StreamResponseModel>, String>
+  ((ref, title) async {
+
+  String country = ref.watch(queryCountry);
+  String userAppKey = ref.watch(appKey);
+  StreamApiService service = StreamApiService();
+  List<StreamResponseModel> streamingList = await service.getStreamingInfo(title, country, userAppKey);
+
+  ref.read(queryResponse.notifier).state = streamingList;
+  return streamingList;
+});
