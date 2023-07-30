@@ -1,6 +1,7 @@
 import 'package:client/view/pages/home/home_page.dart';
 import 'package:client/view/pages/in_development_page.dart';
 import 'package:client/view/pages/qr_code/qr_code_page.dart';
+import 'package:client/view/pages/settings/settings_page.dart';
 import 'package:client/view/pages/streaming/streaming_services_page.dart';
 import 'package:client/view/pages/vigenere/vigenere_page.dart';
 import 'package:flutter/material.dart';
@@ -105,7 +106,7 @@ class CustRouter extends ConsumerWidget {
                 VWidget(
                   path: "/settings",
                   name: "Settings",
-                  widget: const UnknownPage(),
+                  widget: const SettingsPage(),
                 ),
                 VWidget(
                   path: "/unknown",

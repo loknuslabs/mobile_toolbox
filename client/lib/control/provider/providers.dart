@@ -72,9 +72,19 @@ final queryResponse = StateProvider<List<StreamResponseModel>>((ref) => []);
 final streamingInitProvider = FutureProvider((ref) async {
   final prefs = await SharedPreferences.getInstance();
 
-  ref.read(queryAppKey.notifier).state = prefs.getString('streamingAppKey') ?? '';
+  ref.read(queryAppKey.notifier).state = prefs.getString('streamingAppKey') ?? 'Not Assigned';
   ref.read(queryCountry.notifier).state = prefs.getString('streamingCountry') ?? 'us';
 
+});
+
+final saveQueryAppKey = FutureProvider.family<bool, String>((ref, appKey) async {
+
+  final prefs = await SharedPreferences.getInstance();
+
+  ref.read(queryAppKey.notifier).state = appKey;
+  prefs.setString('streamingAppKey', appKey);
+
+  return true;
 });
 
 final streamingProvider = FutureProvider.family<List<StreamResponseModel>, String>
