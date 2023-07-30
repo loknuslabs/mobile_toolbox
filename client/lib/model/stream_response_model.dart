@@ -1,12 +1,15 @@
+import 'package:logger/logger.dart';
+
+var logger = Logger();
 
 class StreamResponseModel {
   final String title;
   final String type;
   final String overview;
-  final int year;
-  List<String>? cast;
-  String? backdropURL;
-  String? youtubeTrailerLink;
+  final dynamic year;
+  final String backdropURL;
+  final String youtubeTrailerLink;
+  final List<String> cast;
   List<StreamingSource>? sources;
 
   StreamResponseModel({
@@ -14,30 +17,39 @@ class StreamResponseModel {
     required this.type,
     required this.overview,
     required this.year,
-    this.cast,
-    this.backdropURL,
-    this.youtubeTrailerLink,
-    this.sources});
+    required this.backdropURL,
+    required this.youtubeTrailerLink,
+    required this.cast,
+    required this.sources,
+  });
 
   factory StreamResponseModel.fromJSON(Map<String, dynamic> json){
     List<StreamingSource> sourceList = [];
 
-    // Iterate through the keys of the "us" map to get the streaming service names
-    Map<String, dynamic> usStreamingInfo = json['streamingInfo']['us'];
-    usStreamingInfo.forEach((serviceName, serviceData) {
-      sourceList.add(StreamingSource.fromJSON(serviceData, serviceName));
-    });
-    
-    return StreamResponseModel(
-      title: json['title'],
-      type: json['type'],
-      overview: json['overview'],
-      year: json['year'],
-      cast: json['cast'],
-      backdropURL: json['backdropURLs']['original'],
-      youtubeTrailerLink: json['youtubeTrailerVideoLink'],
+    List<String> castList = [];
+    for (String cast in json['cast']){  castList.add(cast); }
+
+    try{
+      Map<String, dynamic> usStreamingInfo = json['streamingInfo']['us'];
+      usStreamingInfo.forEach((serviceName, serviceData) {
+        sourceList.add(StreamingSource.fromJSON(serviceData, serviceName));
+      });
+    }catch (e){
+      logger.i('[${json['title']}] does not have any streaming options');
+    }
+
+    StreamResponseModel temp = StreamResponseModel(
+      title: json['title'] ?? "",
+      type: json['type'] ?? "",
+      overview: json['overview'] ?? "",
+      year: json['year'] ?? '${json['firstAirYear'].toString()} - ${json['lastAirYear'].toString()}' ?? 0,
+      backdropURL: json['backdropURLs']['original'] ?? "",
+      youtubeTrailerLink: json['youtubeTrailerVideoLink'] ?? "",
+      cast: castList,
       sources: sourceList
     );
+    
+    return temp;
   }
 }
 
@@ -49,7 +61,7 @@ class StreamingSource{
     required this.platform,
     required this.types,});
 
-  factory StreamingSource.fromJSON(List<Map<String, dynamic>> json, String provider){
+  factory StreamingSource.fromJSON(List<dynamic> json, String provider){
     List<StreamingType> streamingTypes = [];
 
     for (Map<String, dynamic> type in json){
@@ -75,9 +87,9 @@ class StreamingType{
 
   factory StreamingType.fromJSON(Map<String, dynamic> json){
     return StreamingType(
-        type: json['type'],
-        link: json['link'],
-        quality: json['quality']
+        type: json['type'] ?? '',
+        link: json['link'] ?? '',
+        quality: json['quality'] ?? ''
     );
   }
 }

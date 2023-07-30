@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:client/control/services/streaming_vailability.dart';
+import 'package:client/control/services/streaming_availability.dart';
 import 'package:client/model/stream_response_model.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:logger/logger.dart';
@@ -65,15 +65,23 @@ final vigenereOutMode = StateProvider<String>((ref) => 'Encrypt');
 
 
 // ------------------------- Movie/TV streaming -------------------------
-final appKey = StateProvider<String>((ref) => '');
+final queryAppKey = StateProvider<String>((ref) => '');
 final queryCountry = StateProvider<String>((ref) => 'us');
 final queryResponse = StateProvider<List<StreamResponseModel>>((ref) => []);
+
+final streamingInitProvider = FutureProvider((ref) async {
+  final prefs = await SharedPreferences.getInstance();
+
+  ref.read(queryAppKey.notifier).state = prefs.getString('streamingAppKey') ?? '';
+  ref.read(queryCountry.notifier).state = prefs.getString('streamingCountry') ?? 'us';
+
+});
 
 final streamingProvider = FutureProvider.family<List<StreamResponseModel>, String>
   ((ref, title) async {
 
   String country = ref.watch(queryCountry);
-  String userAppKey = ref.watch(appKey);
+  String userAppKey = ref.watch(queryAppKey);
   StreamApiService service = StreamApiService();
   List<StreamResponseModel> streamingList = await service.getStreamingInfo(title, country, userAppKey);
 
