@@ -1,6 +1,7 @@
 import 'package:client/control/provider/providers.dart';
 import 'package:client/view/layouts/app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final streamingAppKeyTextController = TextEditingController();
@@ -42,7 +43,16 @@ class SettingsPage extends ConsumerWidget {
                   width: 10,
                 ),
                 IconButton(
-                  onPressed: () {
+                  onPressed: () async {
+                    ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
+                    if (data != null) {
+                      streamingAppKeyTextController.text = data.text!;
+                    }
+                  },
+                  icon: const Icon(Icons.paste),
+                ),
+                IconButton(
+                  onPressed: () async {
                     if (streamingAppKeyTextController.text.isNotEmpty){
                       ref.watch(saveQueryAppKey(streamingAppKeyTextController.text));
                     }else{
