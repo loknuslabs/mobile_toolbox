@@ -71,20 +71,38 @@ class VigenerePage extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 10),
-            TextField(
-              controller: plainTextController,
-              decoration: InputDecoration(
-                labelStyle: const TextStyle(
-                    color: blue
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: plainTextController,
+                    decoration: InputDecoration(
+                      labelStyle: const TextStyle(
+                          color: blue
+                      ),
+                      labelText: 'TEXT TO ${selectedInMode.toUpperCase()}',
+                      focusedBorder: const OutlineInputBorder(
+                        borderSide: BorderSide(color: blue),
+                      ),
+                    ),
+                    minLines: 1,
+                    maxLines: 10, // Allow multiple lines
+                    keyboardType: TextInputType.multiline, // Enable the Enter key for new lines
+                  ),
                 ),
-                labelText: 'TEXT TO ${selectedInMode.toUpperCase()}',
-                focusedBorder: const OutlineInputBorder(
-                  borderSide: BorderSide(color: blue),
+                const SizedBox(
+                  width: 10,
                 ),
-              ),
-              minLines: 1,
-              maxLines: 10, // Allow multiple lines
-              keyboardType: TextInputType.multiline, // Enable the Enter key for new lines
+                IconButton(
+                  onPressed: () async {
+                    ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
+                    if (data != null) {
+                      plainTextController.text = data.text!;
+                    }
+                  },
+                  icon: const Icon(Icons.paste),
+                ),
+              ],
             ),
             const SizedBox(height: 20),
             ElevatedButton(

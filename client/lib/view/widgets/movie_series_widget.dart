@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:client/model/stream_response_model.dart';
 import 'package:client/view/layouts/app_bar.dart';
 import 'package:flutter/material.dart';
@@ -22,10 +23,10 @@ String handleType(String type, String quality){
 void launchURL(String url) async {
   Uri link = Uri.parse(url);
 
-  if (await canLaunchUrl(link)) {
+  if (await canLaunchUrl(link) && !Platform.isAndroid) {
     await launchUrl(link);
   } else {
-    throw 'Could not launch $url';
+    logger.i('Could not launch $url');
   }
 }
 
@@ -50,30 +51,34 @@ class MovieSeriesInfoWidget extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Image.network(streamModel.backdropURL!='' ? streamModel.backdropURL :
-                      'https://st3.depositphotos.com/1064045/15061/i/600/depositphotos_150614902-stock-photo-unusual-cinema-concept-3d-illustration.jpg'),
-                      Positioned(
-                        top: 16,
-                        left: 16,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: background.withOpacity(0.7), // Customize the circle background color here
-                          ),
-                          padding: const EdgeInsets.all(8),
-                          child: IconButton(
-                            icon: const Icon(Icons.arrow_back),
-                            color: text, // Customize the icon color here
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16), // Adjust the radius value as needed
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Image.network(streamModel.backdropURL != ''
+                            ? streamModel.backdropURL
+                            : 'https://st3.depositphotos.com/1064045/15061/i/600/depositphotos_150614902-stock-photo-unusual-cinema-concept-3d-illustration.jpg'),
+                        Positioned(
+                          top: 16,
+                          left: 16,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: background.withOpacity(0.7), // Customize the circle background color here
+                            ),
+                            padding: const EdgeInsets.all(8),
+                            child: IconButton(
+                              icon: const Icon(Icons.arrow_back),
+                              color: text, // Customize the icon color here
+                              onPressed: () {
+                                Navigator.pop(context);
+                              },
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(
