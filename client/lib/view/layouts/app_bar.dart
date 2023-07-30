@@ -1,6 +1,5 @@
-// ignore_for_file: prefer_const_constructors
-// ignore_for_file: lowercase_with_underscores
 import 'package:flutter/material.dart';
+import 'package:vrouter/vrouter.dart';
 import 'package:vrouter/vrouter.dart';
 
 // app colors
@@ -17,9 +16,22 @@ class CustNavBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool showBackButton = title != 'Tool Box';
+
     return AppBar(
       backgroundColor: burgundy,
       title: Text(title), // Use the provided title
+      leading: showBackButton // Show the back button icon if showBackButton is true
+          ? IconButton(
+        icon: const Icon(
+          Icons.arrow_back,
+          size: 35.0,
+        ),
+        onPressed: () {
+          context.vRouter.to('/');
+        },
+      )
+          : null,
       actions: <Widget>[
         IconButton(
           icon: const Icon(
