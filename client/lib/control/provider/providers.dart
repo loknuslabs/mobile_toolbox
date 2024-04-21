@@ -1,13 +1,10 @@
-import 'dart:ui';
+import 'dart:convert';
 
 import 'package:client/control/services/streaming_availability.dart';
 import 'package:client/model/stream_response_model.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:logger/logger.dart';
 import 'package:riverpod/riverpod.dart';
-import 'package:riverpod/src/framework.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'dart:async';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final prefs = SharedPreferences.getInstance();
@@ -19,6 +16,43 @@ class QRLink{
   final String linkName;
 
   QRLink({required this.url, required this.linkName});
+}
+
+// Workout structure
+class Workout {
+  String name;
+  int weight;
+  int reps;
+  int sets;
+  bool completed;
+
+  Workout({
+    required this.name,
+    required this.weight,
+    required this.reps,
+    required this.sets,
+    this.completed = false,
+  });
+
+  Map<String, dynamic> toJson(){
+    return{
+      'name': name,
+      'weight': weight,
+      'reps': reps,
+      'sets': sets,
+      'completed': completed,
+    };
+  }
+
+  factory Workout.fromJson(Map<String, dynamic> json) {
+    return Workout(
+      name: json['name'],
+      weight: json['weight'],
+      reps: json['reps'],
+      sets: json['sets'],
+      completed: json['completed'],
+    );
+  }
 }
 
 // ------------------------- QR Code URL List -------------------------
@@ -98,3 +132,50 @@ final streamingProvider = FutureProvider.family<List<StreamResponseModel>, Strin
   ref.read(queryResponse.notifier).state = streamingList;
   return streamingList;
 });
+
+
+// ------------------------- Workout Tracking -------------------------
+final workoutList = StateProvider<List<Workout>>((ref) => []);
+
+final workoutListInit = FutureProvider((ref) async {
+  final prefs = await SharedPreferences.getInstance();
+  List<Workout> json = jsonDecode(prefs.getString("workoutList")!);
+
+  ref.read(workoutList.notifier).state = json;
+  return true;
+});
+
+final saveWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
+  final prefs = await SharedPreferences.getInstance();
+  List<Workout> temp = ref.watch(workoutList);
+  temp.add(workout);
+  ref.read(workoutList.notifier).state = temp;
+
+  prefs.setString('workoutList', jsonEncode(temp));
+  return true;
+});
+
+final deleteWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
+  final prefs = await SharedPreferences.getInstance();
+  List<Workout> temp = ref.watch(workoutList);
+  temp.remove(workout);
+  ref.read(workoutList.notifier).state = temp;
+
+  prefs.setString('workoutList', jsonEncode(temp));
+  return true;
+});
+
+final editWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
+  final prefs = await SharedPreferences.getInstance();
+  List<Workout> temp = ref.watch(workoutList);
+  var index = temp.indexOf(workout);
+  temp.remove(workout);
+  temp.insert(index, workout);
+  ref.read(workoutList.notifier).state = temp;
+
+  prefs.setString('workoutList', jsonEncode(temp));
+  return true;
+});
+
+
+

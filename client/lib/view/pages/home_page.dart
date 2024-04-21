@@ -1,4 +1,3 @@
-import 'package:client/control/provider/providers.dart';
 import 'package:client/view/layouts/app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,7 +13,7 @@ class HomePage extends ConsumerWidget {
       PageRoute(pageName: 'QR Codes', icon: Icons.qr_code),
       PageRoute(pageName: 'Streaming Data', icon: Icons.movie_creation_outlined),
       PageRoute(pageName: 'Vigenere', icon: Icons.key),
-      // PageRoute(pageName: 'Server Health', icon: const Icon(Icons.health_and_safety)),
+      PageRoute(pageName: 'Workout Tracker', icon: Icons.fitness_center),
       // PageRoute(pageName: 'Car Locator', icon: const Icon(Icons.directions_car_outlined)),
       // PageRoute(pageName: 'Door Status', icon: const Icon(Icons.door_back_door_outlined)),
     ];
