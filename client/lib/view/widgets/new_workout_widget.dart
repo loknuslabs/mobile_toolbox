@@ -15,7 +15,7 @@ const background = Color(0xff264248);
 
 
 class NewWorkoutWidget extends ConsumerWidget {
-  const NewWorkoutWidget({Key? key}) : super(key: key);
+  const NewWorkoutWidget({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

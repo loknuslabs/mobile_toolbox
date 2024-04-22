@@ -6,9 +6,9 @@ class WorkoutEditModal extends ConsumerWidget {
   final Workout workout;
 
   const WorkoutEditModal({
-    Key? key,
+    super.key,
     required this.workout
-  }) : super(key:key);
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

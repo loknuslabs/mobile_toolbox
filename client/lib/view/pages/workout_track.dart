@@ -16,7 +16,7 @@ const orange = Color(0xfffdae38);
 const background = Color(0xff264248);
 
 class WorkoutTracker extends ConsumerWidget {
-  const WorkoutTracker({Key? key}) : super(key: key);
+  const WorkoutTracker({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
