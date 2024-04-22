@@ -30,6 +30,7 @@ class WorkoutEditModal extends ConsumerWidget {
             TextFormField(
               initialValue: workout.weight.toString(),
               keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.next,
               decoration: const InputDecoration(
                 labelText: 'Weight (lbs)',
                 labelStyle: TextStyle(color: blue),
@@ -48,6 +49,7 @@ class WorkoutEditModal extends ConsumerWidget {
             TextFormField(
               initialValue: workout.reps.toString(),
               keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.next,
               decoration: const InputDecoration(
                 labelText: 'Reps',
                 labelStyle: TextStyle(color: blue),
@@ -66,6 +68,7 @@ class WorkoutEditModal extends ConsumerWidget {
             TextFormField(
               initialValue: workout.sets.toString(),
               keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.next,
               decoration: const InputDecoration(
                 labelText: 'Sets',
                 labelStyle: TextStyle(color: blue),
@@ -88,6 +91,7 @@ class WorkoutEditModal extends ConsumerWidget {
                 Navigator.pop(context);
               },
               style: ElevatedButton.styleFrom(
+                  foregroundColor: Colors.white,
                   backgroundColor: orange
               ),
               child: const Text('Save'),

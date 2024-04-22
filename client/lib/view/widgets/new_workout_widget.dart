@@ -23,6 +23,7 @@ class NewWorkoutWidget extends ConsumerWidget {
         Expanded(
           child: TextField(
             controller: newWorkoutTextController,
+            textInputAction: TextInputAction.next,
             decoration: const InputDecoration(
               labelStyle: TextStyle(color: blue),
               labelText: 'Workout',
@@ -39,6 +40,7 @@ class NewWorkoutWidget extends ConsumerWidget {
           child: TextField(
             controller: newWeightTextController,
             keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.next,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: const InputDecoration(
               labelStyle: TextStyle(color: blue),
@@ -56,6 +58,7 @@ class NewWorkoutWidget extends ConsumerWidget {
           child: TextField(
             controller: newRepTextController,
             keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.next,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: const InputDecoration(
               labelStyle: TextStyle(color: blue),
@@ -73,6 +76,7 @@ class NewWorkoutWidget extends ConsumerWidget {
           child: TextField(
             controller: newSetTextController,
             keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.done,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: const InputDecoration(
               labelStyle: TextStyle(color: blue),

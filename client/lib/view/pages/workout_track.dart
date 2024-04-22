@@ -101,6 +101,7 @@ class WorkoutTracker extends ConsumerWidget {
                   ref.watch(workoutListProvider.notifier).resetAllCompleted();
                 },
                 style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.white,
                     backgroundColor: blue
                 ),
                 child: const Text("Reset All"),
