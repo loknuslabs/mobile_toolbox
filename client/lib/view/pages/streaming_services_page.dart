@@ -38,6 +38,12 @@ class StreamingServicesPage extends ConsumerWidget {
                         borderSide: BorderSide(color: blue),
                       ),
                     ),
+                    onSubmitted: (value) {
+                      if (titleTextController.text.isNotEmpty){
+                        FocusScope.of(context).unfocus();
+                        ref.watch(streamingProvider(titleTextController.text));
+                      }
+                    },
                   ),
                 ),
                 const SizedBox(
@@ -46,6 +52,7 @@ class StreamingServicesPage extends ConsumerWidget {
                 IconButton(
                   onPressed: () {
                     if (titleTextController.text.isNotEmpty){
+                      FocusScope.of(context).unfocus();
                       ref.watch(streamingProvider(titleTextController.text));
                     }
                   },
