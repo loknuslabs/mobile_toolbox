@@ -21,8 +21,10 @@ class WorkoutTracker extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final List<Workout> workouts = ref.watch(workoutListProvider);
-    ref.watch(workoutListProvider.notifier).initList();
+    final WorkoutType curType = ref.watch(workoutTypeProvider);
+    final List<Workout> armWorkouts = ref.watch(workoutArmListProvider);
+    final List<Workout> legWorkouts = ref.watch(workoutLegListProvider);
+    ref.watch(workoutArmListProvider.notifier).initList();
 
     return Scaffold(
       appBar: const CustNavBar(title: 'Workout Tracking'),
@@ -31,6 +33,33 @@ class WorkoutTracker extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            SegmentedButton<WorkoutType>(
+              style: SegmentedButton.styleFrom(
+                backgroundColor: blue,
+                foregroundColor: Colors.white,
+                selectedForegroundColor: Colors.white,
+                selectedBackgroundColor: orange,
+              ),
+              multiSelectionEnabled: false,
+              segments: const <ButtonSegment<WorkoutType>>[
+                ButtonSegment<WorkoutType>(
+                    value: WorkoutType.arm,
+                    label: Text('Arms')),
+                ButtonSegment<WorkoutType>(
+                    value: WorkoutType.leg,
+                    label: Text('Legs')),
+              ],
+              selected: <WorkoutType>{curType},
+              onSelectionChanged: (Set<WorkoutType> newSelection) {
+                if (newSelection.first == WorkoutType.arm){
+                  ref.watch(workoutTypeProvider.notifier).changeToArm();
+                }else{
+                  ref.watch(workoutTypeProvider.notifier).changeToLeg();
+                }
+              },
+            ),
+
+            const SizedBox(height: 10),
             const NewWorkoutWidget(),
             // Add some space between the New Workout Widget and ListView
             const SizedBox(height: 10),
@@ -38,9 +67,9 @@ class WorkoutTracker extends ConsumerWidget {
             Expanded(
               // Use Expanded to ensure the ListView takes up the remaining space
               child: ReorderableListView.builder(
-                itemCount: workouts.length,
+                itemCount: curType == WorkoutType.arm ? armWorkouts.length : legWorkouts.length,
                 itemBuilder: (context, index) {
-                  final curWorkout = workouts[index];
+                  final curWorkout = curType == WorkoutType.arm ? armWorkouts[index] : legWorkouts[index];
                   return Slidable(
                     key: Key(curWorkout.name),
                     startActionPane: ActionPane(
@@ -49,7 +78,11 @@ class WorkoutTracker extends ConsumerWidget {
                       children: [
                         SlidableAction(
                           onPressed: (context){
-                            ref.watch(workoutListProvider.notifier).removeWorkout(curWorkout);
+                            if (curType == WorkoutType.arm){
+                              ref.watch(workoutArmListProvider.notifier).removeWorkout(curWorkout);
+                            }else{
+                              ref.watch(workoutLegListProvider.notifier).removeWorkout(curWorkout);
+                            }
                           },
                           backgroundColor: burgundy,
                           foregroundColor: Colors.white,
@@ -80,7 +113,11 @@ class WorkoutTracker extends ConsumerWidget {
                           subtitle: Text('Weight: ${curWorkout.weight} lbs | Reps: ${curWorkout.reps} | Sets: ${curWorkout.sets}'),
                           trailing: IconButton(
                             onPressed: () {
-                              ref.watch(workoutListProvider.notifier).toggleCompleted(curWorkout);
+                              if (curType == WorkoutType.arm){
+                                ref.watch(workoutArmListProvider.notifier).toggleCompleted(curWorkout);
+                              }else{
+                                ref.watch(workoutLegListProvider.notifier).toggleCompleted(curWorkout);
+                              }
                             },
                             icon: curWorkout.completed ? const Icon(Icons.check_box) : const Icon(Icons.check_box_outline_blank),
                           )
@@ -91,14 +128,22 @@ class WorkoutTracker extends ConsumerWidget {
                   if (oldIndex < newIndex){
                     newIndex -= 1;
                   }
-                  ref.watch(workoutListProvider.notifier).reorderList(oldIndex, newIndex);
+                  if (curType == WorkoutType.arm){
+                    ref.watch(workoutArmListProvider.notifier).reorderList(oldIndex, newIndex);
+                  }else{
+                    ref.watch(workoutLegListProvider.notifier).reorderList(oldIndex, newIndex);
+                  }
                 },
               ),
             ),
             const SizedBox(height: 8),
             ElevatedButton(
                 onPressed: () {
-                  ref.watch(workoutListProvider.notifier).resetAllCompleted();
+                  if (curType == WorkoutType.arm){
+                    ref.watch(workoutArmListProvider.notifier).resetAllCompleted();
+                  }else{
+                    ref.watch(workoutLegListProvider.notifier).resetAllCompleted();
+                  }
                 },
                 style: ElevatedButton.styleFrom(
                     foregroundColor: Colors.white,

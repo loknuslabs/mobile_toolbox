@@ -15,6 +15,8 @@ class WorkoutEditModal extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final WorkoutType curType = ref.watch(workoutTypeProvider);
+
     return SingleChildScrollView(
       child: Container(
         padding: const EdgeInsets.all(20.0),
@@ -86,7 +88,11 @@ class WorkoutEditModal extends ConsumerWidget {
             const SizedBox(height: 15.0),
             ElevatedButton(
               onPressed: () {
-                ref.watch(workoutListProvider.notifier).editWorkout(workout);
+                if (curType == WorkoutType.arm){
+                  ref.watch(workoutArmListProvider.notifier).editWorkout(workout);
+                }else{
+                  ref.watch(workoutLegListProvider.notifier).editWorkout(workout);
+                }
                 // Close modal bottom sheet
                 Navigator.pop(context);
               },

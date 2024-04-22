@@ -17,7 +17,9 @@ class SettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final String appKey = ref.watch(queryAppKey);
-    final List<Workout> workouts = ref.watch(workoutListProvider);
+    final List<Workout> armWorkouts = ref.watch(workoutLegListProvider);
+    final List<Workout> legWorkouts = ref.watch(workoutLegListProvider);
+    final WorkoutType curType = ref.watch(workoutTypeProvider);
     ref.watch(streamingInitProvider);
 
     return Scaffold(
@@ -71,59 +73,104 @@ class SettingsPage extends ConsumerWidget {
             const SizedBox(height: 20),
 
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: TextField(
-                    controller: workoutTextController,
-                    maxLines: null,
-                    decoration: const InputDecoration(
-                      labelStyle: TextStyle(color: blue),
-                      labelText: 'Import Workout Tracking Data',
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: blue),
+                    child: TextField(
+                      controller: workoutTextController,
+                      minLines: 3,
+                      maxLines: 15,
+                      decoration: const InputDecoration(
+                        labelStyle: TextStyle(color: blue),
+                        labelText: 'Import Workout Tracking Data',
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(color: blue),
+                        ),
                       ),
                     ),
-                  ),
                 ),
+
                 const SizedBox(
                   width: 10,
                 ),
-                IconButton(
-                  onPressed: () async {
-                    ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
-                    if (data != null) {
-                      workoutTextController.text = data.text!;
-                    }
-                  },
-                  icon: const Icon(Icons.paste),
-                ),
-                IconButton(
-                  onPressed: () async {
-                    if (workoutTextController.text.isNotEmpty){
-                      ref.watch(workoutListProvider.notifier).importData(workoutTextController.text);
-                      workoutTextController.text = "";
-                      ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Data Saved'))
-                      );
-                    }else{
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Workout Count: [${workouts.length}]'))
-                      );
-                    }
-                  },
-                  icon: const Icon(Icons.save),
-                ),
-                IconButton(
-                  onPressed: () async {
-                    String data = await ref.watch(workoutListProvider.notifier).exportData();
-                    Clipboard.setData(ClipboardData(text: data));
 
-                    ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Data Copied to Clipboard'))
-                    );
-                  },
-                  icon: const Icon(Icons.send_and_archive),
-                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () async {
+                            ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
+                            if (data != null) {
+                              workoutTextController.text = data.text!;
+                            }
+                          },
+                          icon: const Icon(Icons.paste),
+                        ),
+                        IconButton(
+                          onPressed: () async {
+                            if (workoutTextController.text.isNotEmpty){
+                              ref.watch(workoutArmListProvider.notifier).importData(workoutTextController.text);
+                              workoutTextController.text = "";
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Data Saved'))
+                              );
+                            }else{
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text('Workout Count: [${armWorkouts.length}]'))
+                              );
+                            }
+                          },
+                          icon: const Icon(Icons.save),
+                        ),
+                        IconButton(
+                          onPressed: () async {
+                            String data = await ref.watch(workoutArmListProvider.notifier).exportData();
+                            Clipboard.setData(ClipboardData(text: data));
+
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text('Data Copied to Clipboard'))
+                            );
+                          },
+                          icon: const Icon(Icons.send_and_archive),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    Row(
+                      children: [
+                        SegmentedButton<WorkoutType>(
+                          style: SegmentedButton.styleFrom(
+                            backgroundColor: blue,
+                            foregroundColor: Colors.white,
+                            selectedForegroundColor: Colors.white,
+                            selectedBackgroundColor: orange,
+                          ),
+                          multiSelectionEnabled: false,
+                          segments: const <ButtonSegment<WorkoutType>>[
+                            ButtonSegment<WorkoutType>(
+                                value: WorkoutType.arm,
+                                label: Text('Arms')),
+                            ButtonSegment<WorkoutType>(
+                                value: WorkoutType.leg,
+                                label: Text('Legs')),
+                          ],
+                          selected: <WorkoutType>{curType},
+                          onSelectionChanged: (Set<WorkoutType> newSelection) {
+                            if (newSelection.first == WorkoutType.arm){
+                              ref.watch(workoutTypeProvider.notifier).changeToArm();
+                            }else{
+                              ref.watch(workoutTypeProvider.notifier).changeToLeg();
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                )
               ],
             ),
           ],

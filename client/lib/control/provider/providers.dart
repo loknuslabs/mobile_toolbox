@@ -19,6 +19,8 @@ class QRLink{
   QRLink({required this.url, required this.linkName});
 }
 
+enum WorkoutType { leg, arm }
+
 // Workout structure
 class Workout {
   String name;
@@ -26,12 +28,14 @@ class Workout {
   int reps;
   int sets;
   bool completed;
+  WorkoutType type;
 
   Workout({
     required this.name,
     required this.weight,
     required this.reps,
     required this.sets,
+    required this.type,
     this.completed = false,
   });
 
@@ -41,16 +45,22 @@ class Workout {
       'weight': weight,
       'reps': reps,
       'sets': sets,
+      'type': type.name,
       'completed': completed,
     };
   }
 
   factory Workout.fromJson(Map<String, dynamic> json) {
+    WorkoutType type = WorkoutType.arm;
+    if (json['type'] == "leg"){
+      type = WorkoutType.leg;
+    }
     return Workout(
       name: json['name'],
       weight: json['weight'],
       reps: json['reps'],
       sets: json['sets'],
+      type: type,
       completed: json['completed'],
     );
   }
@@ -136,16 +146,23 @@ final streamingProvider = FutureProvider.family<List<StreamResponseModel>, Strin
 
 
 // ------------------------- Workout Tracking -------------------------
-final workoutListProvider = StateNotifierProvider<WorkoutListNotifier, List<Workout>>((ref) {
-  return WorkoutListNotifier([]);
+final workoutArmListProvider = StateNotifierProvider<WorkoutListNotifier, List<Workout>>((ref) {
+  return WorkoutListNotifier(state: [], localLocationName: "armWorkoutList");
+});
+final workoutLegListProvider = StateNotifierProvider<WorkoutListNotifier, List<Workout>>((ref) {
+  return WorkoutListNotifier(state: [], localLocationName: 'legWorkoutList');
+});
+final workoutTypeProvider = StateNotifierProvider<WorkoutTypeNotifier, WorkoutType>((ref) {
+  return WorkoutTypeNotifier(WorkoutType.arm);
 });
 
 class WorkoutListNotifier extends StateNotifier<List<Workout>>{
-  WorkoutListNotifier(List<Workout> state) : super(state);
+  final String localLocationName;
+  WorkoutListNotifier({required List<Workout> state, required this.localLocationName}) : super(state);
 
   Future<void> initList() async{
     final prefs = await SharedPreferences.getInstance();
-    String? origJson = prefs.getString("workoutList");
+    String? origJson = prefs.getString(localLocationName);
 
     if (origJson != null && origJson.isNotEmpty){
       List<Workout> temp = (jsonDecode(origJson) as List).map((i) => Workout.fromJson(i)).toList();
@@ -158,7 +175,7 @@ class WorkoutListNotifier extends StateNotifier<List<Workout>>{
     state = temp;
 
     final prefs = await SharedPreferences.getInstance();
-    prefs.setString('workoutList', jsonEncode(state));
+    prefs.setString(localLocationName, jsonEncode(state));
   }
 
   Future<String> exportData() async{
@@ -172,10 +189,11 @@ class WorkoutListNotifier extends StateNotifier<List<Workout>>{
         return;
       }
     }
+    logger.i(jsonEncode(workout).toString());
     state.add(workout);
 
     final prefs = await SharedPreferences.getInstance();
-    prefs.setString('workoutList', jsonEncode(state));
+    prefs.setString(localLocationName, jsonEncode(state));
   }
 
   Future<void> removeWorkout(Workout workout) async{
@@ -187,7 +205,7 @@ class WorkoutListNotifier extends StateNotifier<List<Workout>>{
     }
 
     final prefs = await SharedPreferences.getInstance();
-    prefs.setString('workoutList', jsonEncode(state));
+    prefs.setString(localLocationName, jsonEncode(state));
   }
 
   Future<void> editWorkout(Workout workout) async{
@@ -200,7 +218,7 @@ class WorkoutListNotifier extends StateNotifier<List<Workout>>{
     }
     
     final prefs = await SharedPreferences.getInstance();
-    prefs.setString('workoutList', jsonEncode(state));
+    prefs.setString(localLocationName, jsonEncode(state));
   }
 
   Future<void> toggleCompleted(Workout workout) async{
@@ -212,7 +230,7 @@ class WorkoutListNotifier extends StateNotifier<List<Workout>>{
     }
 
     final prefs = await SharedPreferences.getInstance();
-    prefs.setString('workoutList', jsonEncode(state));
+    prefs.setString(localLocationName, jsonEncode(state));
   }
 
   Future<void> reorderList(int oldIndex, int newIndex) async{
@@ -224,7 +242,7 @@ class WorkoutListNotifier extends StateNotifier<List<Workout>>{
     }
 
     final prefs = await SharedPreferences.getInstance();
-    prefs.setString('workoutList', jsonEncode(state));
+    prefs.setString(localLocationName, jsonEncode(state));
   }
 
   Future<void> resetAllCompleted() async{
@@ -233,7 +251,19 @@ class WorkoutListNotifier extends StateNotifier<List<Workout>>{
     }
 
     final prefs = await SharedPreferences.getInstance();
-    prefs.setString('workoutList', jsonEncode(state));
+    prefs.setString(localLocationName, jsonEncode(state));
+  }
+}
+
+class WorkoutTypeNotifier extends StateNotifier<WorkoutType>{
+  WorkoutTypeNotifier(WorkoutType state) : super(state);
+
+  Future<void> changeToArm() async{
+    state = WorkoutType.arm;
+  }
+
+  Future<void> changeToLeg() async{
+    state = WorkoutType.leg;
   }
 }
 
