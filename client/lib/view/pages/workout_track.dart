@@ -20,7 +20,7 @@ class WorkoutTracker extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final workouts = ref.watch(workoutList);
+    List<Workout> workouts = ref.watch(workoutList);
     ref.watch(workoutListInit);
 
     return Scaffold(
@@ -41,6 +41,7 @@ class WorkoutTracker extends ConsumerWidget {
                 itemBuilder: (context, index) {
                   final curWorkout = workouts[index];
                   return Slidable(
+                    key: Key(curWorkout.name),
                     startActionPane: ActionPane(
                       motion: const ScrollMotion(),
                       dismissible: DismissiblePane(
@@ -49,7 +50,7 @@ class WorkoutTracker extends ConsumerWidget {
                       children: [
                         SlidableAction(
                           onPressed: (context){
-                            // todo delete
+                            ref.watch(deleteWorkout(curWorkout));
                           },
                           backgroundColor: blue,
                           foregroundColor: Colors.white,
@@ -92,11 +93,8 @@ class WorkoutTracker extends ConsumerWidget {
                           subtitle: Text('Weight: ${curWorkout.weight} lbs | Reps: ${curWorkout.reps} | Sets: ${curWorkout.sets}'),
                           trailing: IconButton(
                             onPressed: () {
-                              if (curWorkout.completed){
-                                // todo Set to uncompleted
-                              }else {
-                                // todo set to completed
-                              }
+                              curWorkout.completed = !curWorkout.completed;
+                              ref.watch(editWorkout(curWorkout));
                             },
                             icon: curWorkout.completed ? const Icon(Icons.check_box) : const Icon(Icons.check_box_outline_blank),
                           )

@@ -139,10 +139,15 @@ final workoutList = StateProvider<List<Workout>>((ref) => []);
 
 final workoutListInit = FutureProvider((ref) async {
   final prefs = await SharedPreferences.getInstance();
-  List<Workout> json = jsonDecode(prefs.getString("workoutList")!);
+  String? origJson = prefs.getString("workoutList");
 
-  ref.read(workoutList.notifier).state = json;
-  return true;
+  if (origJson != null && origJson.isNotEmpty){
+    List<Workout> temp = (jsonDecode(origJson) as List).map((i) => Workout.fromJson(i)).toList();
+    ref.read(workoutList.notifier).state = temp;
+    return true;
+  }else{
+    return false;
+  }
 });
 
 final saveWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
@@ -151,8 +156,8 @@ final saveWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
   temp.add(workout);
   ref.read(workoutList.notifier).state = temp;
 
-  prefs.setString('workoutList', jsonEncode(temp));
-  return true;
+  var saved = await prefs.setString('workoutList', jsonEncode(temp));
+  return saved;
 });
 
 final deleteWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
@@ -161,8 +166,8 @@ final deleteWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
   temp.remove(workout);
   ref.read(workoutList.notifier).state = temp;
 
-  prefs.setString('workoutList', jsonEncode(temp));
-  return true;
+  var saved = await prefs.setString('workoutList', jsonEncode(temp));
+  return saved;
 });
 
 final editWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
@@ -173,8 +178,8 @@ final editWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
   temp.insert(index, workout);
   ref.read(workoutList.notifier).state = temp;
 
-  prefs.setString('workoutList', jsonEncode(temp));
-  return true;
+  var saved = await prefs.setString('workoutList', jsonEncode(temp));
+  return saved;
 });
 
 
