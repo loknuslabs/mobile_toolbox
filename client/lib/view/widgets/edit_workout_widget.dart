@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../control/provider/providers.dart';
 
+const blue = Color(0xff4fa3a5);
+const orange = Color(0xfffdae38);
+
 class WorkoutEditModal extends ConsumerWidget {
   final Workout workout;
 
@@ -27,7 +30,13 @@ class WorkoutEditModal extends ConsumerWidget {
             TextFormField(
               initialValue: workout.weight.toString(),
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Weight (lbs)'),
+              decoration: const InputDecoration(
+                labelText: 'Weight (lbs)',
+                labelStyle: TextStyle(color: blue),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: blue),
+                ),
+              ),
               onChanged: (value) {
                 // Update weight value
                 if (value.isNotEmpty){
@@ -35,10 +44,17 @@ class WorkoutEditModal extends ConsumerWidget {
                 }
               },
             ),
+            const SizedBox(height: 15.0),
             TextFormField(
               initialValue: workout.reps.toString(),
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Reps'),
+              decoration: const InputDecoration(
+                labelText: 'Reps',
+                labelStyle: TextStyle(color: blue),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: blue),
+                ),
+              ),
               onChanged: (value) {
                 // Update reps value
                 if (value.isNotEmpty){
@@ -46,10 +62,17 @@ class WorkoutEditModal extends ConsumerWidget {
                 }
               },
             ),
+            const SizedBox(height: 15.0),
             TextFormField(
               initialValue: workout.sets.toString(),
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Sets'),
+              decoration: const InputDecoration(
+                labelText: 'Sets',
+                labelStyle: TextStyle(color: blue),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: blue),
+                ),
+              ),
               onChanged: (value) {
                 // Update sets value
                 if (value.isNotEmpty){
@@ -57,13 +80,16 @@ class WorkoutEditModal extends ConsumerWidget {
                 }
               },
             ),
-            const SizedBox(height: 20.0),
+            const SizedBox(height: 15.0),
             ElevatedButton(
               onPressed: () {
                 ref.watch(workoutListProvider.notifier).editWorkout(workout);
                 // Close modal bottom sheet
                 Navigator.pop(context);
               },
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: orange
+              ),
               child: const Text('Save'),
             ),
           ],
