@@ -94,10 +94,16 @@ class WorkoutTracker extends ConsumerWidget {
                   ref.watch(workoutListProvider.notifier).reorderList(oldIndex, newIndex);
                 },
               ),
-
-              // todo add (uncheck all) button
-              // todo add export/import button
-
+            ),
+            const SizedBox(height: 8),
+            ElevatedButton(
+                onPressed: () {
+                  ref.watch(workoutListProvider.notifier).resetAllCompleted();
+                },
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: blue
+                ),
+                child: const Text("Reset All"),
             ),
           ],
         ),

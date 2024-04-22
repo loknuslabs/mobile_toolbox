@@ -142,8 +142,8 @@ final workoutListProvider = StateNotifierProvider<WorkoutListNotifier, List<Work
 
 class WorkoutListNotifier extends StateNotifier<List<Workout>>{
   WorkoutListNotifier(List<Workout> state) : super(state);
-  
-  Future<List<Workout>> initList() async{
+
+  Future<void> initList() async{
     final prefs = await SharedPreferences.getInstance();
     String? origJson = prefs.getString("workoutList");
 
@@ -151,7 +151,18 @@ class WorkoutListNotifier extends StateNotifier<List<Workout>>{
       List<Workout> temp = (jsonDecode(origJson) as List).map((i) => Workout.fromJson(i)).toList();
       state = temp;
     }
-    return state;
+  }
+
+  Future<void> importData(String jsonData) async{
+    List<Workout> temp = (jsonDecode(jsonData) as List).map((i) => Workout.fromJson(i)).toList();
+    state = temp;
+
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setString('workoutList', jsonEncode(state));
+  }
+
+  Future<String> exportData() async{
+    return jsonEncode(state).toString();
   }
 
   Future<void> addWorkout(Workout workout) async{
@@ -210,6 +221,15 @@ class WorkoutListNotifier extends StateNotifier<List<Workout>>{
         final Workout item = state.removeAt(oldIndex);
         state.insert(newIndex, item);
       }
+    }
+
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setString('workoutList', jsonEncode(state));
+  }
+
+  Future<void> resetAllCompleted() async{
+    for (int i = 0; i < state.length; i++){
+      state[i].completed = false;
     }
 
     final prefs = await SharedPreferences.getInstance();

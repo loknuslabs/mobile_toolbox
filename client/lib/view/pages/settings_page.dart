@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final streamingAppKeyTextController = TextEditingController();
+final workoutTextController = TextEditingController();
 
 const blue = Color(0xff4fa3a5);
 const orange = Color(0xfffdae38);
@@ -16,6 +17,7 @@ class SettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final String appKey = ref.watch(queryAppKey);
+    final List<Workout> workouts = ref.watch(workoutListProvider);
     ref.watch(streamingInitProvider);
 
     return Scaffold(
@@ -62,6 +64,65 @@ class SettingsPage extends ConsumerWidget {
                     }
                   },
                   icon: const Icon(Icons.save_as_rounded),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 20),
+
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: workoutTextController,
+                    maxLines: null,
+                    decoration: const InputDecoration(
+                      labelStyle: TextStyle(color: blue),
+                      labelText: 'Import Workout Tracking Data',
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: blue),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                IconButton(
+                  onPressed: () async {
+                    ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
+                    if (data != null) {
+                      workoutTextController.text = data.text!;
+                    }
+                  },
+                  icon: const Icon(Icons.paste),
+                ),
+                IconButton(
+                  onPressed: () async {
+                    if (workoutTextController.text.isNotEmpty){
+                      ref.watch(workoutListProvider.notifier).importData(workoutTextController.text);
+                      workoutTextController.text = "";
+                      ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Data Saved'))
+                      );
+                    }else{
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Workout Count: [${workouts.length}]'))
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.save),
+                ),
+                IconButton(
+                  onPressed: () async {
+                    String data = await ref.watch(workoutListProvider.notifier).exportData();
+                    Clipboard.setData(ClipboardData(text: data));
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Data Copied to Clipboard'))
+                    );
+                  },
+                  icon: const Icon(Icons.send_and_archive),
                 ),
               ],
             ),
