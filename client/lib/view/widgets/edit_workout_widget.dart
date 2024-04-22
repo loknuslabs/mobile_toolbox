@@ -12,8 +12,6 @@ class WorkoutEditModal extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final workouts = ref.watch(workoutListProvider.notifier);
-
     return SingleChildScrollView(
       child: Container(
         padding: const EdgeInsets.all(20.0),
