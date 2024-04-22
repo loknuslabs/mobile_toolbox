@@ -13,7 +13,6 @@ const blue = Color(0xff4fa3a5);
 const orange = Color(0xfffdae38);
 const background = Color(0xff264248);
 
-
 class NewWorkoutWidget extends ConsumerWidget {
   const NewWorkoutWidget({super.key});
 
@@ -99,7 +98,7 @@ class NewWorkoutWidget extends ConsumerWidget {
                   weight: weight ?? 0,
                   reps: reps ?? 0,
                   sets: sets ?? 0);
-              ref.watch(saveWorkout(newWorkout));
+              ref.watch(workoutListProvider.notifier).addWorkout(newWorkout);
 
               newWorkoutTextController.text = "";
               newWeightTextController.text = "";

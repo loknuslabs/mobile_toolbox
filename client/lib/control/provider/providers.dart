@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:client/control/services/streaming_availability.dart';
 import 'package:client/model/stream_response_model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logger/logger.dart';
 import 'package:riverpod/riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -135,52 +136,84 @@ final streamingProvider = FutureProvider.family<List<StreamResponseModel>, Strin
 
 
 // ------------------------- Workout Tracking -------------------------
-final workoutList = StateProvider<List<Workout>>((ref) => []);
+final workoutListProvider = StateNotifierProvider<WorkoutListNotifier, List<Workout>>((ref) {
+  return WorkoutListNotifier([]);
+});
 
-final workoutListInit = FutureProvider((ref) async {
-  final prefs = await SharedPreferences.getInstance();
-  String? origJson = prefs.getString("workoutList");
+class WorkoutListNotifier extends StateNotifier<List<Workout>>{
+  WorkoutListNotifier(List<Workout> state) : super(state);
+  
+  Future<List<Workout>> initList() async{
+    final prefs = await SharedPreferences.getInstance();
+    String? origJson = prefs.getString("workoutList");
 
-  if (origJson != null && origJson.isNotEmpty){
-    List<Workout> temp = (jsonDecode(origJson) as List).map((i) => Workout.fromJson(i)).toList();
-    ref.read(workoutList.notifier).state = temp;
-    return true;
-  }else{
-    return false;
+    if (origJson != null && origJson.isNotEmpty){
+      List<Workout> temp = (jsonDecode(origJson) as List).map((i) => Workout.fromJson(i)).toList();
+      state = temp;
+    }
+    return state;
   }
-});
 
-final saveWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
-  final prefs = await SharedPreferences.getInstance();
-  List<Workout> temp = ref.watch(workoutList);
-  temp.add(workout);
-  ref.read(workoutList.notifier).state = temp;
+  Future<void> addWorkout(Workout workout) async{
+    for (int i = 0; i < state.length; i++){
+      var temp = state[i].name;
+      if (temp == workout.name){
+        return;
+      }
+    }
+    state.add(workout);
 
-  var saved = await prefs.setString('workoutList', jsonEncode(temp));
-  return saved;
-});
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setString('workoutList', jsonEncode(state));
+  }
 
-final deleteWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
-  final prefs = await SharedPreferences.getInstance();
-  List<Workout> temp = ref.watch(workoutList);
-  temp.remove(workout);
-  ref.read(workoutList.notifier).state = temp;
+  Future<void> removeWorkout(Workout workout) async{
+    for (int i = 0; i < state.length; i++){
+      var temp = state[i].name;
+      if (temp == workout.name){
+        state.removeAt(i);
+      }
+    }
 
-  var saved = await prefs.setString('workoutList', jsonEncode(temp));
-  return saved;
-});
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setString('workoutList', jsonEncode(state));
+  }
 
-final editWorkout = FutureProvider.family<bool, Workout>((ref, workout) async{
-  final prefs = await SharedPreferences.getInstance();
-  List<Workout> temp = ref.watch(workoutList);
-  var index = temp.indexOf(workout);
-  temp.remove(workout);
-  temp.insert(index, workout);
-  ref.read(workoutList.notifier).state = temp;
+  Future<void> editWorkout(Workout workout) async{
+    for (int i = 0; i < state.length; i++){
+      var temp = state[i];
+      if (temp.name == workout.name){
+        state.removeAt(i);
+        state.insert(i, workout);
+      }
+    }
+    
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setString('workoutList', jsonEncode(state));
+  }
 
-  var saved = await prefs.setString('workoutList', jsonEncode(temp));
-  return saved;
-});
+  Future<void> toggleCompleted(Workout workout) async{
+    for (int i = 0; i < state.length; i++){
+      var temp = state[i];
+      if (temp.name == workout.name){
+        temp.completed = !temp.completed;
+      }
+    }
 
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setString('workoutList', jsonEncode(state));
+  }
 
+  Future<void> reorderList(int oldIndex, int newIndex) async{
+    if (oldIndex >= 0 && oldIndex < state.length && newIndex >= 0 && newIndex < state.length) {
+      if (oldIndex != newIndex) {
+        final Workout item = state.removeAt(oldIndex);
+        state.insert(newIndex, item);
+      }
+    }
+
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setString('workoutList', jsonEncode(state));
+  }
+}
 

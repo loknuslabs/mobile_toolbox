@@ -14,14 +14,15 @@ final newSetTextController = TextEditingController();
 const blue = Color(0xff4fa3a5);
 const orange = Color(0xfffdae38);
 const background = Color(0xff264248);
+const burgundy = Color(0xffa5514f);
 
 class WorkoutTracker extends ConsumerWidget {
   const WorkoutTracker({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    List<Workout> workouts = ref.watch(workoutList);
-    ref.watch(workoutListInit);
+    final List<Workout> workouts = ref.watch(workoutListProvider);
+    ref.watch(workoutListProvider.notifier).initList();
 
     return Scaffold(
       appBar: const CustNavBar(title: 'Workout Tracking'),
@@ -36,7 +37,7 @@ class WorkoutTracker extends ConsumerWidget {
 
             Expanded(
               // Use Expanded to ensure the ListView takes up the remaining space
-              child: ListView.builder(
+              child: ReorderableListView.builder(
                 itemCount: workouts.length,
                 itemBuilder: (context, index) {
                   final curWorkout = workouts[index];
@@ -44,21 +45,28 @@ class WorkoutTracker extends ConsumerWidget {
                     key: Key(curWorkout.name),
                     startActionPane: ActionPane(
                       motion: const ScrollMotion(),
-                      dismissible: DismissiblePane(
-                        onDismissed: () {},
-                      ),
+                      dismissible: null,
                       children: [
                         SlidableAction(
                           onPressed: (context){
-                            ref.watch(deleteWorkout(curWorkout));
+                            ref.watch(workoutListProvider.notifier).removeWorkout(curWorkout);
                           },
-                          backgroundColor: blue,
+                          backgroundColor: burgundy,
                           foregroundColor: Colors.white,
                           icon: Icons.delete,
                         ),
                         SlidableAction(
                           onPressed: (context){
-                            WorkoutEditModal(key: key, workout: curWorkout);
+                            showDialog(
+                                context: context,
+                                builder: (BuildContext context){
+                                  return AlertDialog(
+                                    content: SingleChildScrollView(
+                                      child: WorkoutEditModal(key: key, workout: curWorkout),
+                                    ),
+                                  );
+                                }
+                            );
                           },
                           backgroundColor: blue,
                           foregroundColor: Colors.white,
@@ -68,38 +76,22 @@ class WorkoutTracker extends ConsumerWidget {
                     ),
 
                       child: ListTile(
-                          leading: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                  onPressed: () {
-                                    if (index > 0){
-                                      // todo workout with one above
-                                    }
-                                  },
-                                  icon: const Icon(Icons.arrow_upward)
-                              ),
-                              IconButton(
-                                  onPressed: () {
-                                    if (index < workouts.length - 1){
-                                      // todo workout with one below
-                                    }
-                                  },
-                                  icon: const Icon(Icons.arrow_downward)
-                              ),
-                            ],
-                          ),
                           title: Text(curWorkout.name),
                           subtitle: Text('Weight: ${curWorkout.weight} lbs | Reps: ${curWorkout.reps} | Sets: ${curWorkout.sets}'),
                           trailing: IconButton(
                             onPressed: () {
-                              curWorkout.completed = !curWorkout.completed;
-                              ref.watch(editWorkout(curWorkout));
+                              ref.watch(workoutListProvider.notifier).toggleCompleted(curWorkout);
                             },
                             icon: curWorkout.completed ? const Icon(Icons.check_box) : const Icon(Icons.check_box_outline_blank),
                           )
                       ),
                   );
+                },
+                onReorder: (oldIndex, newIndex) {
+                  if (oldIndex < newIndex){
+                    newIndex -= 1;
+                  }
+                  ref.watch(workoutListProvider.notifier).reorderList(oldIndex, newIndex);
                 },
               ),
 

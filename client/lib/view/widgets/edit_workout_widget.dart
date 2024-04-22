@@ -12,8 +12,7 @@ class WorkoutEditModal extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final workouts = ref.watch(workoutList);
-    ref.watch(workoutList);
+    final workouts = ref.watch(workoutListProvider.notifier);
 
     return SingleChildScrollView(
       child: Container(
@@ -21,9 +20,9 @@ class WorkoutEditModal extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Edit Workout',
-              style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
+            Text(
+              workout.name,
+              style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20.0),
@@ -33,7 +32,9 @@ class WorkoutEditModal extends ConsumerWidget {
               decoration: const InputDecoration(labelText: 'Weight (lbs)'),
               onChanged: (value) {
                 // Update weight value
-                workout.weight = int.parse(value);
+                if (value.isNotEmpty){
+                  workout.weight = int.parse(value);
+                }
               },
             ),
             TextFormField(
@@ -42,7 +43,9 @@ class WorkoutEditModal extends ConsumerWidget {
               decoration: const InputDecoration(labelText: 'Reps'),
               onChanged: (value) {
                 // Update reps value
-                workout.reps = int.parse(value);
+                if (value.isNotEmpty){
+                  workout.reps = int.parse(value);
+                }
               },
             ),
             TextFormField(
@@ -51,14 +54,15 @@ class WorkoutEditModal extends ConsumerWidget {
               decoration: const InputDecoration(labelText: 'Sets'),
               onChanged: (value) {
                 // Update sets value
-                workout.sets = int.parse(value);
+                if (value.isNotEmpty){
+                  workout.sets = int.parse(value);
+                }
               },
             ),
             const SizedBox(height: 20.0),
             ElevatedButton(
               onPressed: () {
-                // todo update store
-
+                ref.watch(workoutListProvider.notifier).editWorkout(workout);
                 // Close modal bottom sheet
                 Navigator.pop(context);
               },
