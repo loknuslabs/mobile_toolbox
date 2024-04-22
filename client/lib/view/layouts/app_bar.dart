@@ -36,6 +36,7 @@ class CustNavBar extends StatelessWidget implements PreferredSizeWidget {
           icon: const Icon(
             Icons.settings,
             size: 35.0,
+            color: Colors.white,
           ),
           onPressed: () {
             context.vRouter.to('/settings');

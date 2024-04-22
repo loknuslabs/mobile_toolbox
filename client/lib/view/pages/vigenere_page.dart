@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+const burgundy = Color(0xffa5514f);
 const orange = Color(0xfffdae38);
 const blue = Color(0xff4fa3a5);
 const darkBlue = Color(0xff264248);
@@ -105,21 +106,43 @@ class VigenerePage extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                ref.read(vigenereOutMode.notifier).state = selectedInMode;
-                if (selectedInMode == 'Encrypt'){
-                  ref.read(vigenereOutText.notifier).state =
-                      encrypt(plainTextController.text, keyController.text);
-                }else{
-                  ref.read(vigenereOutText.notifier).state =
-                      decrypt(plainTextController.text, keyController.text);
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                  backgroundColor: orange
-              ),
-              child: Text(selectedInMode),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        ref.read(vigenereOutMode.notifier).state = selectedInMode;
+                        if (selectedInMode == 'Encrypt'){
+                          ref.read(vigenereOutText.notifier).state =
+                              encrypt(plainTextController.text, keyController.text);
+                        }else{
+                          ref.read(vigenereOutText.notifier).state =
+                              decrypt(plainTextController.text, keyController.text);
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          backgroundColor: orange
+                      ),
+                      child: Text(selectedInMode),
+                    ),
+                ),
+                const SizedBox(width: 20),
+                ElevatedButton(
+                  onPressed: () {
+                    keyController.text = "";
+                    plainTextController.text = "";
+                    ref.read(vigenereOutText.notifier).state =
+                        encrypt(plainTextController.text, keyController.text);
+                  },
+                  style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: burgundy
+                  ),
+                  child: const Text("Clear"),
+                ),
+              ],
             ),
             const SizedBox(height: 20),
             Row(

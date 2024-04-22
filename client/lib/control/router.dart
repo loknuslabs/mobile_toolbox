@@ -1,9 +1,10 @@
-import 'package:client/view/pages/home/home_page.dart';
+import 'package:client/view/pages/home_page.dart';
 import 'package:client/view/pages/in_development_page.dart';
-import 'package:client/view/pages/qr_code/qr_code_page.dart';
-import 'package:client/view/pages/settings/settings_page.dart';
-import 'package:client/view/pages/streaming/streaming_services_page.dart';
-import 'package:client/view/pages/vigenere/vigenere_page.dart';
+import 'package:client/view/pages/qr_code_page.dart';
+import 'package:client/view/pages/settings_page.dart';
+import 'package:client/view/pages/streaming_services_page.dart';
+import 'package:client/view/pages/vigenere_page.dart';
+import 'package:client/view/pages/workout_track.dart';
 import 'package:flutter/material.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter/services.dart';
@@ -102,6 +103,11 @@ class CustRouter extends ConsumerWidget {
                   path: "/daily_progress",
                   name: "Daily Progress",
                   widget: const UnknownPage(),
+                ),
+                VWidget(
+                  path: "/workout_tracking",
+                  name: "Workout Tracker",
+                  widget: const WorkoutTracker(),
                 ),
                 VWidget(
                   path: "/settings",
