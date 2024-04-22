@@ -17,7 +17,7 @@ class SettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final String appKey = ref.watch(queryAppKey);
-    final List<Workout> armWorkouts = ref.watch(workoutLegListProvider);
+    final List<Workout> armWorkouts = ref.watch(workoutArmListProvider);
     final List<Workout> legWorkouts = ref.watch(workoutLegListProvider);
     final WorkoutType curType = ref.watch(workoutTypeProvider);
     ref.watch(streamingInitProvider);
@@ -100,6 +100,12 @@ class SettingsPage extends ConsumerWidget {
                     Row(
                       children: [
                         IconButton(
+                          onPressed: () {
+                            workoutTextController.text = "";
+                          },
+                          icon: const Icon(Icons.clear),
+                        ),
+                        IconButton(
                           onPressed: () async {
                             ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
                             if (data != null) {
@@ -111,14 +117,19 @@ class SettingsPage extends ConsumerWidget {
                         IconButton(
                           onPressed: () async {
                             if (workoutTextController.text.isNotEmpty){
-                              ref.watch(workoutArmListProvider.notifier).importData(workoutTextController.text);
+                              if (curType == WorkoutType.arm){
+                                ref.watch(workoutArmListProvider.notifier).importData(workoutTextController.text);
+                              }else{
+                                ref.watch(workoutLegListProvider.notifier).importData(workoutTextController.text);
+                              }
                               workoutTextController.text = "";
                               ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(content: Text('Data Saved'))
                               );
                             }else{
+                              int workoutLength = curType == WorkoutType.arm ? armWorkouts.length : legWorkouts.length;
                               ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text('Workout Count: [${armWorkouts.length}]'))
+                                  SnackBar(content: Text('Workout Count: [$workoutLength]'))
                               );
                             }
                           },
@@ -126,7 +137,12 @@ class SettingsPage extends ConsumerWidget {
                         ),
                         IconButton(
                           onPressed: () async {
-                            String data = await ref.watch(workoutArmListProvider.notifier).exportData();
+                            String data = "";
+                            if (curType == WorkoutType.arm){
+                              data = await ref.watch(workoutArmListProvider.notifier).exportData();
+                            }else{
+                              data = await ref.watch(workoutLegListProvider.notifier).exportData();
+                            }
                             Clipboard.setData(ClipboardData(text: data));
 
                             ScaffoldMessenger.of(context).showSnackBar(

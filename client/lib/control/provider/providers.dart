@@ -189,7 +189,6 @@ class WorkoutListNotifier extends StateNotifier<List<Workout>>{
         return;
       }
     }
-    logger.i(jsonEncode(workout).toString());
     state.add(workout);
 
     final prefs = await SharedPreferences.getInstance();
