@@ -107,7 +107,7 @@ flutter:
 flutter_launcher_icons:
   android: true
 #  android: false
-  ios: false
+  ios: true
   image_path: "assets/icons/appIcon_main_1024x1024.png"
   min_sdk_android: 34 # android min sdk min:16, default 21
   web:
