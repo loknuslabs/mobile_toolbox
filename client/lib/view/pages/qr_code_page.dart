@@ -1,8 +1,8 @@
-import 'package:client/control/provider/providers.dart';
-import 'package:client/view/layouts/app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import '../../control/provider/providers.dart';
+import '../layouts/app_bar.dart';
 
 final urlTextController = TextEditingController();
 

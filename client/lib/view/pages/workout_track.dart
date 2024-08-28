@@ -1,10 +1,10 @@
-import 'package:client/control/provider/providers.dart';
-import 'package:client/view/layouts/app_bar.dart';
-import 'package:client/view/widgets/edit_workout_widget.dart';
-import 'package:client/view/widgets/new_workout_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import '../../control/provider/providers.dart';
+import '../layouts/app_bar.dart';
+import '../widgets/edit_workout_widget.dart';
+import '../widgets/new_workout_widget.dart';
 
 final newWorkoutTextController = TextEditingController();
 final newWeightTextController = TextEditingController();

@@ -1,9 +1,9 @@
 import 'dart:io';
-import 'package:client/model/stream_response_model.dart';
-import 'package:client/view/layouts/app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../model/stream_response_model.dart';
+import '../layouts/app_bar.dart';
 
 const text = Color(0xFFFEFEFE);
 

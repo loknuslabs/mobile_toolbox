@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:vrouter/vrouter.dart';
+import 'package:go_router/go_router.dart';
 
 class UnknownPage extends ConsumerWidget {
   const UnknownPage({Key? key}) : super(key: key);
@@ -15,7 +15,7 @@ class UnknownPage extends ConsumerWidget {
         child: InkWell(
           onTap: () {
             // Navigate to the selected page
-            VRouter.of(context).toNamed('Home');
+            context.go('/home');
           },
           child: Container(
             decoration: BoxDecoration(

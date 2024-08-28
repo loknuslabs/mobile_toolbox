@@ -1,7 +1,7 @@
-import 'package:client/view/layouts/app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:vrouter/vrouter.dart';
+import 'package:go_router/go_router.dart';
+import '../layouts/app_bar.dart';
 
 
 class HomePage extends ConsumerWidget {
@@ -35,7 +35,7 @@ class HomePage extends ConsumerWidget {
               return InkWell(
                 onTap: () {
                   // Navigate to the selected page
-                  VRouter.of(context).toNamed(page.pageName);
+                  context.goNamed(page.pageName);
                 },
                 child: Container(
                   decoration: BoxDecoration(
