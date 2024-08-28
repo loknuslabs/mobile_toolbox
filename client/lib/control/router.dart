@@ -13,7 +13,7 @@ final logger = Logger();
 
 class AppRouter {
   static final GoRouter _router = GoRouter(
-    initialLocation: "/home",
+    initialLocation: "/",
     debugLogDiagnostics: false,
     routes: [
       GoRoute(
