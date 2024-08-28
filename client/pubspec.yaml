@@ -45,7 +45,7 @@ dependencies:
   flutter_riverpod: ^2.3.6
   vrouter: ^1.2.1
   qr_flutter: ^4.1.0
-  shared_preferences: ^2.2.0
+  shared_preferences: ^2.3.2
   http: ^1.2.2
   url_launcher: ^6.1.12
   flutter_slidable: ^3.1.1
