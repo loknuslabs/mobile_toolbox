@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vrouter/vrouter.dart';
+import 'package:go_router/go_router.dart';
 
 // app colors
 const burgundy = Color(0xffa5514f);
@@ -27,7 +27,7 @@ class CustNavBar extends StatelessWidget implements PreferredSizeWidget {
           size: 35.0,
         ),
         onPressed: () {
-          context.vRouter.to('/');
+          context.go('/');
         },
       )
           : null,
@@ -39,7 +39,7 @@ class CustNavBar extends StatelessWidget implements PreferredSizeWidget {
             color: Colors.white,
           ),
           onPressed: () {
-            context.vRouter.to('/settings');
+            context.go('/settings');
             // VRouter.of(context).toNamed('Settings');
           },
         ),

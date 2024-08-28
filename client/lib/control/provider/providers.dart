@@ -1,12 +1,10 @@
 import 'dart:convert';
-
-import 'package:client/control/services/streaming_availability.dart';
-import 'package:client/model/stream_response_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logger/logger.dart';
 import 'package:riverpod/riverpod.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../model/stream_response_model.dart';
+import '../services/streaming_availability.dart';
 
 final prefs = SharedPreferences.getInstance();
 

@@ -1,9 +1,9 @@
-import 'package:client/control/provider/providers.dart';
-import 'package:client/control/services/vigenere.dart';
-import 'package:client/view/layouts/app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../control/provider/providers.dart';
+import '../../control/services/vigenere.dart';
+import '../layouts/app_bar.dart';
 
 const burgundy = Color(0xffa5514f);
 const orange = Color(0xfffdae38);
