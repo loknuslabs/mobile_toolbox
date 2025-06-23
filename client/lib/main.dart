@@ -1,8 +1,8 @@
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:toolbox_client/theme.dart';
 import 'control/router.dart';
-import 'package:yaru/yaru.dart' as yaru;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,8 +11,8 @@ Future<void> main() async {
   runApp(
       ProviderScope(
           child: AdaptiveTheme(
-            light: yaru.yaruLight,
-            dark: yaru.yaruDark,
+            light: CUSTOM_LIGHT_THEME,
+            dark: CUSTOM_DARK_THEME,
             initial: savedThemeMode ?? AdaptiveThemeMode.dark,
             builder: (theme, darkTheme) => MaterialApp.router(
               debugShowCheckedModeBanner: false,

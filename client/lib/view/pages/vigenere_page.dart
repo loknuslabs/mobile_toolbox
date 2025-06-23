@@ -166,23 +166,24 @@ class VigenerePage extends ConsumerWidget {
                 ),
               ],
             ),
-            Container(
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: blue, // Set the color of the border
-                  width: 1.0, // Set the width of the border
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: blue, // Set the color of the border
+                    width: 1.0, // Set the width of the border
+                  ),
+                  borderRadius: BorderRadius.circular(8.0), // Set the border radius if you want rounded corners
                 ),
-                borderRadius: BorderRadius.circular(8.0), // Set the border radius if you want rounded corners
-              ),
-              child: SelectableText(
-                encryptedText,
-                style: const TextStyle(
-                  fontSize: 16,
+                child: SelectableText(
+                  encryptedText,
+                  style: const TextStyle(
+                    fontSize: 16,
+                  ),
+                  maxLines: 10, // Allow multiple lines and limit to 10 lines
                 ),
-                maxLines: 10, // Allow multiple lines and limit to 10 lines
               ),
             ),
-            const SizedBox(height: 20),
           ],
         ),
       ),
